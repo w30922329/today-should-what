@@ -38,17 +38,18 @@
 
 ---
 
-## 3. 五个工具
+## 3. 四个工具
 
-Agent 只能通过这五个工具影响世界。工具之外没有能力。
+Agent 只能通过这四个工具影响世界。工具之外没有能力。
 
 | # | 工具 | 执行位置 | 输入 | 输出 | 为什么必须是工具 |
 |---|---|---|---|---|---|
 | 1 | `get_weather` | 后端 → 天气 API | `city`, `date` | `WeatherSnapshot` | 外部依赖，且 agent 需要"先知道天气才能规划" |
-| 2 | `query_dishes` | `packages/domain` | `intent`, `dietTags` | `{clusters, dishes}`（已按规则过滤排序） | 过滤条件由 intent 决定，内容由规则产出 |
-| 3 | `compose_outfits` | `packages/domain` | `T_out`, `T_in`, `scene`, `mode`, `history` | `Outfit[]`（2–3 套，已过 H1–H15） | 确定性组合，agent 只选不造 |
-| 4 | `check_outfit` | 后端 → 视觉模型 | `imageRef` | `CheckResponse` | 外部依赖 |
-| 5 | `recall_memory` | 本地 | `userId` | `MemoryEntry[]`（≤5 条） | 会话上下文 |
+| 2 | `query_dishes` | `packages/domain` | `intent`, `dietTags` | `{clusters, dishes}`（已按意图与忌口过滤） | 过滤条件由 intent 决定，内容由规则产出 |
+| 3 | `compose_outfits` | `packages/domain` | `tOut`, `tIn`, `scene`, `commute`, `cold` | 2–3 套（已过 H1–H16） | 确定性组合，agent 只选不造 |
+| 4 | `recall_memory` | 本地 | `userId` | `MemoryEntry[]`（≤5 条） | 会话上下文 |
+
+> 体检（`POST /api/check`）不是 agent 工具，而是一个独立接口：它要传图片，走 multipart，不适合放进工具调用链。
 
 ### 3.1 工具契约设计的三条约束
 
