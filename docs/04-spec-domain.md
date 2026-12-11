@@ -718,7 +718,7 @@ function composeOutfits(
 |---|---|---|
 | `warmth/` 9 个函数 | ✅ 完成 | 42 例 |
 | P0-A 七场景 | ✅ 全绿 | 8 例 |
-| `outfit/check.ts`（H1–H15） | ✅ 完成 | 含负例 |
+| `outfit/check.ts`（H1–H16） | ✅ 完成 | 含负例 |
 | `outfit/score.ts` | ✅ 完成 | 间接覆盖 |
 | `outfit/substitute.ts` | ✅ 完成 | 由 I4 覆盖 |
 | `outfit/compose.ts` | ✅ 完成 | 含降级链 |

@@ -126,7 +126,7 @@ apps/api/src/
 │  └─ llm/             index.ts + openai-compat.ts + mock.ts
 └─ agent/
    ├─ loop.ts          §3.5
-   ├─ tools/           5 个工具实现
+   ├─ tools/           4 个工具实现
    ├─ prompts/
    ├─ schema.ts        工具参数与 intent 的 zod
    └─ trace.ts
