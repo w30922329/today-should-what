@@ -64,11 +64,11 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
     weatherHost,
     weatherGeoHost,
     ...(visionKey ? { visionKey } : {}),
-    visionModel: env.VISION_MODEL ?? 'qwen-vl-plus',
+    visionModel: env.VISION_MODEL ?? 'qwen4-max',
     visionBaseUrl:
       env.VISION_BASE_URL ?? 'https://dashscope.aliyuncs.com/compatible-mode/v1',
     ...(llmKey ? { llmKey } : {}),
-    llmModel: env.LLM_MODEL ?? 'qwen-turbo',
+    llmModel: env.LLM_MODEL ?? 'qwen4-max',
     llmBaseUrl: env.LLM_BASE_URL ?? 'https://dashscope.aliyuncs.com/compatible-mode/v1',
     agentEnabled: env.AGENT_ENABLED !== 'false',
     isProd: env.NODE_ENV === 'production',
