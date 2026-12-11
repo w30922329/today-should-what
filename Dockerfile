@@ -39,9 +39,9 @@ COPY --from=deps /app/packages ./packages
 COPY --from=deps /app/apps ./apps
 COPY --from=deps /app/package.json /app/pnpm-workspace.yaml /app/tsconfig.json ./
 
-# Mount point: persist SQLite by mounting a volume at /app/data.
+# Mount point: persist SQLite by attaching a platform volume at /app/data.
+# Do NOT declare VOLUME here: Railway rejects Dockerfiles containing VOLUME.
 RUN mkdir -p /app/data
-VOLUME ["/app/data"]
 EXPOSE 3000
 
 HEALTHCHECK --interval=30s --timeout=3s --start-period=15s CMD node -e "fetch('http://127.0.0.1:'+(process.env.PORT||3000)+'/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
