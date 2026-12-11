@@ -89,6 +89,8 @@ export function createOpenAiCompatLlm(opts: {
 
       if (!res.ok) {
         const text = await res.text().catch(() => '')
+        // 把上游原始响应打到日志：429 可能是限流也可能是额度，只有 code 分得清
+        console.error('[llm] 上游返回', res.status, text.slice(0, 300))
         throw new LlmError('http', describeUpstreamError(res.status, text))
       }
 
