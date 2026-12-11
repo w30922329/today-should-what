@@ -113,6 +113,40 @@ WEATHER_HOST=https://xxxxxx.re.qweatherapi.com
 
 `USE_MOCK=true` 是唯一的假数据开关，只用于跑测试或调界面；开着时首页会挂「演示数据」横幅，不会被误当成真的。
 
+## 部署到 Railway
+
+仓库根目录有 `Dockerfile` 和 `railway.json`，Railway 会自动识别并用 Docker 构建。
+
+**1. 建项目**
+
+New Project → Deploy from GitHub repo → 选本仓库。首次构建约 3–5 分钟。
+
+**2. 配环境变量**（Service → Variables）
+
+| 变量 | 值 | 必须 |
+|---|---|---|
+| `DASHSCOPE_API_KEY` | 你的百炼 key | 是（否则对话入口隐藏） |
+| `WEATHER_PROVIDER` | `wttr` | 是（否则穿什么没天气） |
+| `INVITE_CODES` | 随便设一个，如 `tsw-8f3a` | 公开访问时必填 |
+
+**3. 挂卷**（必须，否则每次重新部署数据重置）
+
+Service → 右键 → Volume → 挂到 **`/app/data`**
+
+**4. 开公网域名**
+
+Settings → Networking → Generate Domain，得到 `https://xxx.up.railway.app`。
+
+**5. 发给别人**
+
+```
+https://xxx.up.railway.app/?i=tsw-8f3a
+```
+
+`?i=` 会把邀请码写进浏览器 localStorage，之后直接访问也行。
+
+> **免费档注意**：应用空闲后会休眠，别人首次访问要等十几秒冷启动。要常驻得用 Hobby（$5/月）。数据卷在两种档位都保留。
+
 ## 演示路径
 
 1. **首页输入一句话** → 例如「今天穿什么」

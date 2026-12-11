@@ -1,5 +1,7 @@
 packages:
   - 'packages/*'
   - 'apps/*'
-allowBuilds:
-  esbuild: set this to true or false
+
+# pnpm 10+ 把依赖构建白名单放在这里（写在 package.json 的 pnpm 字段里不生效）
+onlyBuiltDependencies:
+  - esbuild

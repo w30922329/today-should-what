@@ -144,7 +144,7 @@ const ZH: Array<[RegExp, string]> = [
   [/partly cloudy/iu, '多云'],
   [/cloudy/iu, '多云'],
   [/mist|fog/iu, '雾'],
-  [/haze|smoky/iu, '雾霾'],
+  [/haze|smoky|smoke/iu, '雾霾'],
   [/clear|sunny/iu, '晴'],
 ]
 
