@@ -1,0 +1,19 @@
+{
+  "name": "@app/api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/app.ts",
+  "types": "./src/app.ts",
+  "exports": {
+    ".": "./src/app.ts"
+  },
+  "dependencies": {
+    "@app/shared": "workspace:*",
+    "@app/domain": "workspace:*",
+    "@app/data": "workspace:*",
+    "@fastify/multipart": "^9.0.1",
+    "fastify": "^5.2.0",
+    "zod": "^3.24.1"
+  }
+}

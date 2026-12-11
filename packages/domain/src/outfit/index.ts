@@ -1,0 +1,6 @@
+export * from './types.js'
+export { checkTemplate } from './check.js'
+export { scoreTemplate, colorConflict } from './score.js'
+export { expandSubstitutions } from './substitute.js'
+export { composeOutfits } from './compose.js'
+export type { ComposeResult, DegradationId } from './compose.js'

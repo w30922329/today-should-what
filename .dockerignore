@@ -1,0 +1,10 @@
+node_modules
+.pnpm-store
+.npm-cache
+**/dist
+**/*.log
+data
+.git
+.gitignore
+*.md
+!README.md
