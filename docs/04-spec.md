@@ -367,7 +367,7 @@ function assertNoFabricatedIds(text: string, trace: AgentTrace): boolean
 | 主题 | 位置 |
 |---|---|
 | 域函数完整定义 | `04-spec-domain.md` |
-| Agent 设计与面试要点 | `03-agent-design.md` |
+| Agent 设计 | `03-agent-design.md` |
 | 数据模型与校验清单 | `02-data-model.md` |
 | 架构决策 | `02-architecture.md` §2 |
 | 需求与约束 | `01-prd.md` |

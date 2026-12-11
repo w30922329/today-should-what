@@ -39,7 +39,7 @@ docs/                     需求 → 架构 → 数据模型 → SPEC → 部署
   01-poc/                 三份验证记录（保暖模型手算、菜品树试走、结构自审）
   02-architecture.md
   02-data-model.md
-  03-agent-design.md      含 10 条面试问答预案
+  03-agent-design.md      工具契约、调用循环、降级链
   04-spec.md
   04-spec-domain.md
   05-deploy.md
@@ -113,7 +113,7 @@ WEATHER_HOST=https://xxxxxx.re.qweatherapi.com
 
 `USE_MOCK=true` 是唯一的假数据开关，只用于跑测试或调界面；开着时首页会挂「演示数据」横幅，不会被误当成真的。
 
-## 演示路径（面试用）
+## 演示路径
 
 1. **首页输入一句话** → 例如「今天穿什么」
 2. 结果页给出**工具产出的卡片**（用户看到的就是这些）

@@ -144,7 +144,7 @@ cp /srv/tsw/data/app.db /srv/tsw/data/app.db.bak-$(date +%F)
 
 ---
 
-## 9. 已知限制（面试时应该主动说）
+## 9. 已知限制
 
 | 限制 | 说明 |
 |---|---|
