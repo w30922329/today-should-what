@@ -18,13 +18,24 @@ export function setUid(id: string): void {
   uid = id
 }
 
+let onUserLost: (() => void) | undefined
+
+/** 服务端认不出当前用户时的回调，由 store 注册 */
+export function setUserLostHandler(fn: () => void): void {
+  onUserLost = fn
+}
+
 async function req<T>(path: string, init: RequestInit = {}): Promise<T> {
   const headers: Record<string, string> = { 'x-user-id': uid, ...((init.headers as Record<string, string>) ?? {}) }
   const res = await fetch(BASE + path, { ...init, headers })
   const text = await res.text()
   const data = text ? JSON.parse(text) : {}
   if (!res.ok) {
-    throw new ApiFail(data?.error?.code ?? 'INTERNAL', data?.error?.message ?? '请求失败')
+    const code = data?.error?.code ?? 'INTERNAL'
+    // 服务端换库（例如刚挂上 Volume）后，浏览器里的旧 uid 就查无此人了。
+    // 交给上层重建会话，别让用户卡在「用户不存在」。
+    if (code === 'USER_NOT_FOUND') onUserLost?.()
+    throw new ApiFail(code, data?.error?.message ?? '请求失败')
   }
   return data as T
 }

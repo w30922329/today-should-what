@@ -1,6 +1,6 @@
 import { reactive } from 'vue'
 import type { AgentReply, UserProfile } from '@app/shared'
-import { api, setUid } from './api'
+import { api, setUid, setUserLostHandler } from './api'
 
 export type View = 'home' | 'dish' | 'outfit' | 'settings' | 'agent'
 
@@ -25,6 +25,8 @@ export const state = reactive({
   profile: { ...DEFAULT_PROFILE } as UserProfile,
   online: true,
   booted: false,
+  /** 会话是否已建好；没建好就发业务请求会拿「用户不存在」 */
+  sessionReady: false,
   /** 邀请码不通过时的提示；非空时首页显示拦截页 */
   authError: null as string | null,
   /** agent 页要处理的那句话 */
@@ -63,8 +65,30 @@ function resolveInvite(): string | undefined {
 }
 
 /** 首页不等网络：画像与天气都在进入模块后才需要（docs/04-spec.md §4.1） */
+/** 服务端换了库（例如刚挂上卷）时，旧 uid 会变成「用户不存在」。
+ *  这里换一个新 uid 并重建会话，让应用自愈，而不是让用户卡在错误页。 */
+async function recoverSession(): Promise<boolean> {
+  const id = crypto.randomUUID()
+  localStorage.setItem(UID_KEY, id)
+  state.uid = id
+  setUid(id)
+  try {
+    await api.session(id, resolveInvite())
+    const p = await api.profile()
+    state.profile = p
+    state.online = true
+    localStorage.setItem(PROFILE_KEY, JSON.stringify(p))
+    return true
+  } catch {
+    return false
+  }
+}
+
 export async function boot(): Promise<void> {
   state.debug = new URLSearchParams(location.search).get('debug') === '1'
+  setUserLostHandler(() => {
+    void recoverSession()
+  })
 
   let id = localStorage.getItem(UID_KEY)
   if (!id) {
@@ -100,12 +124,19 @@ export async function boot(): Promise<void> {
     state.profile = p
     state.online = true
     state.authError = null
+    state.sessionReady = true
     localStorage.setItem(PROFILE_KEY, JSON.stringify(p))
   } catch (e) {
     const msg = e instanceof Error ? e.message : ''
     if (msg.includes('邀请码')) {
       state.authError = '这个链接需要邀请码。找发给你的人要一个带 ?i= 的完整链接。'
       state.online = false
+      return
+    }
+    // 会话建不起来时换一个 uid 再试一次，避免旧 id 卡死
+    if (await recoverSession()) {
+      state.authError = null
+      state.sessionReady = true
       return
     }
     state.online = false

@@ -15,6 +15,7 @@ function reset(): void {
   state.profile = { ...DEFAULT_PROFILE, dietTags: [] }
   state.online = true
   state.booted = true
+  state.sessionReady = true
   state.debug = false
   state.caps = { agent: true, weather: true, vision: true, mock: false, known: true }
 }

@@ -81,6 +81,17 @@ async function load(): Promise<void> {
 // 进入即取：城市和办公室温度已经在设置里定过了，不需要再问一遍
 onMounted(() => {
   if (!state.caps.weather) return // 后端没接天气，直接走手动温度那条路
+  // 会话还没建好就发请求会拿到「用户不存在」，等一小会儿再取
+  if (!state.sessionReady) {
+    const timer = setInterval(() => {
+      if (state.sessionReady) {
+        clearInterval(timer)
+        void load()
+      }
+    }, 150)
+    setTimeout(() => clearInterval(timer), 8000)
+    return
+  }
   void load()
 })
 
