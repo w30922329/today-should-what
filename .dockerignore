@@ -3,7 +3,7 @@ node_modules
 .npm-cache
 **/dist
 **/*.log
-data
+/data
 .git
 .gitignore
 .idea
