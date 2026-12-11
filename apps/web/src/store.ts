@@ -5,7 +5,7 @@ import { api, setUid, setUserLostHandler } from './api'
 export type View = 'home' | 'dish' | 'outfit' | 'settings' | 'agent'
 
 export const DEFAULT_PROFILE: UserProfile = {
-  city: null,
+  city: '北京',
   commute: '步行',
   coldTolerance: '正常',
   scenePref: '都要',

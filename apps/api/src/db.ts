@@ -15,7 +15,7 @@ const MIGRATIONS = [
    CREATE INDEX IF NOT EXISTS idx_user_invite ON user(invite_code);
    CREATE TABLE IF NOT EXISTS profile (
      user_id TEXT PRIMARY KEY REFERENCES user(id) ON DELETE CASCADE,
-     city TEXT,
+     city TEXT DEFAULT '北京',
      commute TEXT NOT NULL DEFAULT '步行',
      cold_tolerance TEXT NOT NULL DEFAULT '正常',
      scene_pref TEXT NOT NULL DEFAULT '都要',

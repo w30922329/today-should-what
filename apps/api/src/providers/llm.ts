@@ -190,7 +190,7 @@ export function createMockLlm(): LlmProvider {
       const lastToolName = lastAssistant?.toolCalls?.[0]?.name ?? ''
 
       // 从 system prompt 里读出画像，别写死城市
-      const city = /城市：(.+)/u.exec(system)?.[1]?.trim() ?? '上海'
+      const city = /城市：(.+)/u.exec(system)?.[1]?.trim() ?? '北京'
       const tIn = Number(/办公室温度：([\d.]+)/u.exec(system)?.[1] ?? 21)
 
       if (toolMsgs.length === 0) {

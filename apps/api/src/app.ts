@@ -176,7 +176,7 @@ export function buildApp(deps: AppDeps = {}): FastifyInstance {
       | ProfileRow
       | undefined
     if (existing) return existing
-    db.prepare('INSERT INTO profile (user_id, updated_at) VALUES (?, ?)').run(
+    db.prepare("INSERT INTO profile (user_id, city, updated_at) VALUES (?, '北京', ?)").run(
       id,
       new Date(now()).toISOString(),
     )
@@ -308,7 +308,7 @@ export function buildApp(deps: AppDeps = {}): FastifyInstance {
 
     const q = req.query as { city?: string; date?: string }
     const date = q.date ?? new Date(now()).toISOString().slice(0, 10)
-    const city = q.city ?? profile.city ?? '上海'
+    const city = q.city ?? profile.city ?? '北京'
 
     let snap = null
     try {
