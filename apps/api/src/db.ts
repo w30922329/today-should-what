@@ -59,9 +59,14 @@ export interface ProfileRow {
   updated_at: string
 }
 
+/** 没设置过城市的用户，一律按这个城市处理 */
+export const DEFAULT_CITY = '北京'
+
 export function rowToProfile(r: ProfileRow): UserProfile {
   return {
-    city: r.city,
+    // 老记录里 city 可能是 NULL（加默认值之前建的），这里统一按北京读，
+    // 否则用户会一直看到「未设置城市」。
+    city: r.city ?? DEFAULT_CITY,
     commute: r.commute as UserProfile['commute'],
     coldTolerance: r.cold_tolerance as UserProfile['coldTolerance'],
     scenePref: r.scene_pref as UserProfile['scenePref'],
