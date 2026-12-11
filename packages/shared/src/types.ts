@@ -200,6 +200,8 @@ export interface AgentReply {
   usedTools: Array<{ name: string; resultIds: string[] }>
   cards: AgentCard[]
   reason?: string
+  /** 给用户看的原因（已翻成中文），reason 是给日志和排查用的机器码 */
+  message?: string
   trace?: AgentTrace
 }
 

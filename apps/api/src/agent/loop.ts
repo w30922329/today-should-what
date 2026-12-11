@@ -93,8 +93,18 @@ export async function runAgent(
       trace.outcome = 'fallback'
       const reason = e instanceof LlmError ? e.kind : 'error'
       trace.turns.push({ kind: 'llm', latencyMs: Date.now() - t0, rejected: `${reason}: ${String(e)}` })
+      // 打到服务端日志：Railway / Docker 的日志里能直接看到上游为什么失败
+      console.error('[agent] LLM 调用失败:', e instanceof Error ? e.message : e)
       return {
-        reply: finish({ kind: 'degraded', usedTools, reason: `llm-${reason}` }, []),
+        reply: finish(
+          {
+            kind: 'degraded',
+            usedTools,
+            reason: `llm-${reason}`,
+            message: e instanceof LlmError ? e.message : '模型调用失败',
+          },
+          [],
+        ),
         trace,
       }
     }

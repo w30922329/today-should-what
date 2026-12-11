@@ -66,7 +66,7 @@ function argsBrief(args: unknown): string {
 
   <template v-else-if="r">
     <div v-if="r.kind === 'degraded'" class="notice" data-testid="agent-degraded">
-      这次没接上（{{ r.reason ?? '未知原因' }}）。可以用下面的手动方式继续。
+      {{ r.message ?? '这次没接上（' + (r.reason ?? '未知原因') + '）' }}。可以用下面的手动方式继续。
     </div>
 
     <p v-if="r.text" class="muted" data-testid="agent-text" style="margin: 0 0 16px">
