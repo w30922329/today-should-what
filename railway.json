@@ -1,9 +1,10 @@
 {
   "build": {
-    "builder": "DOCKERFILE",
-    "dockerfilePath": "Dockerfile"
+    "builder": "NIXPACKS",
+    "buildCommand": "pnpm install --no-frozen-lockfile --ignore-scripts && pnpm build:web"
   },
   "deploy": {
+    "startCommand": "node node_modules/tsx/dist/cli.mjs apps/api/src/server.ts",
     "healthcheckPath": "/api/health",
     "healthcheckTimeout": 120,
     "restartPolicyType": "ON_FAILURE",
