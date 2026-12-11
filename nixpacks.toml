@@ -1,0 +1,14 @@
+# 接管 Nixpacks 的三个阶段。
+#
+# 默认的 pnpm install 会因 esbuild 的 postinstall 被跳过而报
+# ERR_PNPM_IGNORED_BUILDS 并让整个构建失败；esbuild 的二进制来自
+# @esbuild/linux-x64 平台包，不需要 postinstall，这里统一 --ignore-scripts。
+
+[phases.install]
+cmds = ["pnpm install --no-frozen-lockfile --ignore-scripts"]
+
+[phases.build]
+cmds = ["pnpm build:web"]
+
+[start]
+cmd = "node node_modules/tsx/dist/cli.mjs apps/api/src/server.ts"
