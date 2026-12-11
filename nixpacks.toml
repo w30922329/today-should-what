@@ -1,11 +1,16 @@
 # 接管 Nixpacks 的三个阶段。
 #
-# 默认的 pnpm install 会因 esbuild 的 postinstall 被跳过而报
-# ERR_PNPM_IGNORED_BUILDS 并让整个构建失败；esbuild 的二进制来自
-# @esbuild/linux-x64 平台包，不需要 postinstall，这里统一 --ignore-scripts。
+# 1) pnpm 版本必须固定为 12.15.0：仓库的 pnpm-lock.yaml 由 pnpm 12 生成，
+#    Nixpacks 自带的旧版 pnpm 会判定 lockfile 损坏（expected a single lockfileVersion），
+#    进而跳过 lockfile 重新解析并报 workspace 包找不到。
+# 2) --ignore-scripts：esbuild 的二进制来自 @esbuild/linux-x64 平台包，
+#    不需要 postinstall；跳过可避免 ERR_PNPM_IGNORED_BUILDS。
 
 [phases.install]
-cmds = ["pnpm install --no-frozen-lockfile --ignore-scripts"]
+cmds = [
+  "npm i -g pnpm@12.15.0",
+  "pnpm install --no-frozen-lockfile --ignore-scripts",
+]
 
 [phases.build]
 cmds = ["pnpm build:web"]
